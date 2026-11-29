@@ -1,189 +1,723 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-cv-lang="zh">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>翟福祥 | 中文简历</title>
-  <meta name="description" content="翟福祥，香港科技大学（广州）数据科学与分析学域 MPhil，研究方向包括图像生成、统一多模态理解与生成、潜空间视觉推理与 Agentic Generation。" />
+  <title>Fuxiang Zhai (翟福祥) | CV</title>
+  <meta name="description" content="Curriculum Vitae of Fuxiang Zhai (翟福祥) — MPhil Student at HKUST(GZ) working on generative multimodal models, unified models, and AI agents." />
   <link rel="icon" href="/favicon.png" />
   <style>
-    :root { --blue:#1f5fbf; --text:#222832; --muted:#586273; --bar:#f0f1f3; --line:#d8dde7; }
-    * { box-sizing:border-box; }
-    html,body { margin:0; padding:0; background:#eef1f5; color:var(--text); font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif; }
-    a { color:inherit; text-decoration:none; }
-    a:hover { color:var(--blue); text-decoration:underline; }
-    .toolbar { max-width:210mm; margin:18px auto 10px; display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:14px; }
-    .toolbar a,.toolbar button { border:1px solid #cad1dc; border-radius:8px; background:white; padding:8px 13px; color:#364153; cursor:pointer; font:inherit; }
-    .toolbar .actions { display:flex; gap:8px; flex-wrap:wrap; }
-    .page { width:210mm; min-height:297mm; margin:0 auto 18px; padding:13mm 14mm 11mm; background:#fff; box-shadow:0 5px 24px rgba(33,46,70,.09); position:relative; }
-    .name { margin:0 0 4px; font-size:30px; line-height:1.1; font-weight:800; letter-spacing:.03em; }
-    .contact { margin:0 0 4px; font-size:11.4px; line-height:1.55; color:#303846; }
-    .contact a { color:var(--blue); }
-    .direction { margin:0 0 8px; font-size:11.4px; line-height:1.5; color:#333d4d; }
-    .section { margin-top:8px; }
-    .section-title { margin:0 0 5px; color:var(--blue); font-size:20px; font-weight:700; line-height:1.15; border-bottom:2px solid var(--blue); padding-bottom:3px; }
-    .entry-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:5px 0 4px; padding:4px 7px; background:var(--bar); font-size:11.3px; line-height:1.35; }
-    .entry-bar strong { font-weight:700; }
-    .entry-bar .date { white-space:nowrap; }
-    .subline { margin:2px 7px 5px; font-size:10.8px; line-height:1.55; color:#333d4b; }
-    .advisor-link { color:var(--blue); font-weight:600; }
-    .paper { margin:4px 0 6px; }
-    .paper-title { margin:0; font-size:11.3px; line-height:1.45; font-weight:700; }
-    .paper-title a { color:#204d8e; text-decoration:underline; text-decoration-thickness:.6px; text-underline-offset:2px; }
-    .paper-status { font-weight:700; color:#244c85; white-space:nowrap; }
-    .paper-first { color:#d93025; }
-    .authors { margin:1px 0 0; font-size:9.8px; line-height:1.38; color:#525c69; }
-    .authors .me { font-weight:700; color:#111827; }
-    .project-title { margin:3px 7px 2px; color:#214f91; font-size:11.9px; font-weight:700; line-height:1.35; }
-    ul.detail { margin:2px 0 4px 21px; padding:0; font-size:10.15px; line-height:1.43; }
-    ul.detail li { margin:1.3px 0; padding-left:1px; }
-    .footer { position:absolute; left:0; right:0; bottom:5.5mm; text-align:center; font-size:8px; color:#999; }
-    @media (max-width:850px) {
-      .toolbar { margin:10px 12px; align-items:flex-start; }
-      .page { width:100%; min-height:auto; margin:0; padding:24px 18px 36px; box-shadow:none; }
-      .footer { position:static; margin-top:24px; }
-      body { background:white; }
-      .entry-bar { align-items:flex-start; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #eceff4;
+      color: #181c24;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top toolbar (hidden in print) */
+    .toolbar {
+      max-width: 210mm;
+      margin: 16px auto 12px;
+      padding: 0 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      font-size: 13.5px;
+    }
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border: 1px solid #cbd2df;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #2c3648;
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+    }
+    .btn:hover {
+      text-decoration: none;
+      border-color: #3553d6;
+      color: #2340b4;
+      background: #f4f6ff;
+    }
+    .lang-switch {
+      display: inline-flex;
+      padding: 3px;
+      border: 1px solid #cbd2df;
+      border-radius: 9px;
+      background: #ffffff;
+      gap: 2px;
+    }
+    .lang-btn {
+      padding: 5px 12px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #546074;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color .15s ease, color .15s ease;
+    }
+    .lang-btn.active {
+      background: #1f4aa8;
+      color: #ffffff;
+    }
+
+    /* Language visibility */
+    .cv-view { display: none; }
+    html[data-cv-lang="zh"] .cv-view[data-lang="zh"] { display: block; }
+    html[data-cv-lang="en"] .cv-view[data-lang="en"] { display: block; }
+
+    /* Shared A4 sheet */
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 24px;
+      background: #ffffff;
+      box-shadow: 0 8px 30px rgba(20, 32, 56, 0.10);
+      position: relative;
+    }
+
+    /* =====================================================================
+       CHINESE CV — billryan/resume inspired (airy, crisp, CJK-optimized)
+       ===================================================================== */
+    .sheet-zh {
+      --zh-accent: #1e429f;
+      --zh-text: #0a0a0a;
+      --zh-muted: #303640;
+      --zh-rule: #cbd5e1;
+      padding: 11.5mm 14mm 10.5mm;
+      font-family: "Times New Roman", Times, "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", SimSun, serif;
+      color: var(--zh-text);
+      font-size: 9.3pt;
+      line-height: 1.54;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: auto;
+    }
+    .zh-sec-title,
+    .zh-row-title {
+      font-family: "Times New Roman", Times, "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+    .zh-header {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .zh-name {
+      margin: 0 0 5px;
+      font-size: 21.5pt;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #0a0a0a;
+      line-height: 1.2;
+    }
+    .zh-meta {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      font-size: 9.9pt;
+      color: #0a0a0a;
+    }
+    .zh-meta span, .zh-meta a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .zh-meta a { color: #0a0a0a; }
+    .zh-meta svg {
+      width: 13.5px;
+      height: 13.5px;
+      flex: none;
+      color: #222831;
+    }
+    .zh-meta svg.icon-wechat {
+      width: 17px;
+      height: 17px;
+    }
+    .zh-sec {
+      margin-top: 10.5px;
+    }
+    .zh-sec-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 5.5px;
+      padding-bottom: 3px;
+      border-bottom: 1.1px solid var(--zh-accent);
+      font-size: 10.6pt;
+      font-weight: 600;
+      color: var(--zh-accent);
+      letter-spacing: 0.05em;
+    }
+    .zh-sec-title svg {
+      width: 14.5px;
+      height: 14.5px;
+      flex: none;
+    }
+    .zh-sec-title svg.icon-edu {
+      width: 17px;
+      height: 17px;
+    }
+    .zh-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin: 4.5px 0 1.5px;
+    }
+    .zh-row-title {
+      font-weight: 600;
+      font-size: 9.4pt;
+      color: #0f172a;
+    }
+    .zh-row-sub {
+      font-weight: 400;
+      color: var(--zh-muted);
+      font-size: 8.7pt;
+    }
+    .zh-date {
+      flex: none;
+      white-space: nowrap;
+      font-size: 8.6pt;
+      color: var(--zh-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .zh-date-range {
+      width: 102px;
+      text-align: left;
+    }
+    .zh-note {
+      margin: 1px 0 4px;
+      font-size: 8.6pt;
+      color: var(--zh-muted);
+      line-height: 1.5;
+    }
+    .zh-note a { color: #0a0a0a; font-weight: 700; }
+    .zh-pub-list {
+      margin: 2px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .zh-pub-list li {
+      position: relative;
+      padding-left: 11px;
+      margin: 3.2px 0;
+      font-size: 8.6pt;
+      line-height: 1.48;
+    }
+    .zh-pub-list li::before {
+      content: "•";
+      position: absolute;
+      left: 1px;
+      color: #0a0a0a;
+      font-weight: 700;
+    }
+    .zh-pub-title {
+      font-weight: 700;
+      color: #0a0a0a;
+    }
+    .zh-pub-title a {
+      color: #0a0a0a;
+      text-decoration: none;
+    }
+    .zh-pub-title a:hover { text-decoration: underline; }
+    .zh-tag {
+      display: inline-block;
+      margin-left: 5px;
+      font-size: 8pt;
+      font-weight: 500;
+      color: var(--zh-muted);
+    }
+    .zh-authors {
+      display: block;
+      font-size: 8.1pt;
+      color: var(--zh-muted);
+      line-height: 1.42;
+    }
+    .zh-authors strong { color: #111827; font-weight: 600; }
+    .zh-coauthor {
+      margin: 4.5px 0 0;
+      padding-top: 3.5px;
+      border-top: 0.6px dashed var(--zh-rule);
+      font-size: 8.4pt;
+      line-height: 1.5;
+      color: var(--zh-muted);
+    }
+    .zh-coauthor strong { color: #1f242d; font-weight: 600; }
+    .zh-coauthor a {
+      color: #0a0a0a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .zh-coauthor a:hover { text-decoration: underline; }
+    .zh-bullets {
+      margin: 2px 0 5.5px;
+      padding-left: 15px;
+      font-size: 8.6pt;
+      line-height: 1.5;
+      color: #0a0a0a;
+    }
+    .zh-bullets li { margin: 2px 0; }
+    .zh-bullets strong { color: #0f172a; font-weight: 700; }
+    .zh-kv {
+      margin: 2px 0 0;
+      padding-left: 15px;
+      font-size: 8.55pt;
+      line-height: 1.52;
+    }
+    .zh-kv li { margin: 2px 0; }
+    .zh-kv strong { color: #0f172a; font-weight: 700; }
+
+    /* =====================================================================
+       ENGLISH CV — Jake's Resume inspired (classic black & white LaTeX serif)
+       ===================================================================== */
+    .sheet-en {
+      padding: 11.5mm 13.5mm 10.5mm;
+      font-family: "Computer Modern Serif", "Latin Modern Roman", "STIX Two Text", Georgia, "Times New Roman", Times, serif;
+      color: #111111;
+      font-size: 9.6pt;
+      line-height: 1.36;
+    }
+    .en-header {
+      text-align: center;
+      margin-bottom: 7px;
+    }
+    .en-name {
+      margin: 0 0 3px;
+      font-size: 21pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-variant: small-caps;
+      line-height: 1.1;
+      color: #000000;
+    }
+    .en-contact {
+      margin: 0;
+      font-size: 8.8pt;
+      color: #222222;
+    }
+    .en-contact a {
+      color: #111111;
+      text-decoration: none;
+    }
+    .en-contact a:hover { text-decoration: underline; }
+    .en-sep {
+      margin: 0 5px;
+      color: #666666;
+    }
+    .en-sec {
+      margin-top: 8px;
+    }
+    .en-sec-title {
+      margin: 0 0 4px;
+      padding-bottom: 1.5px;
+      border-bottom: 0.85pt solid #111111;
+      font-size: 10.6pt;
+      font-weight: 700;
+      font-variant: small-caps;
+      letter-spacing: 0.05em;
+      color: #000000;
+    }
+    .en-entry-top, .en-entry-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .en-entry-top { margin-top: 3px; }
+    .en-entry-top strong { font-size: 9.5pt; color: #000000; }
+    .en-entry-top span { font-size: 8.9pt; white-space: nowrap; }
+    .en-entry-sub {
+      font-size: 8.8pt;
+      font-style: italic;
+      color: #222222;
+      margin-bottom: 1.5px;
+    }
+    .en-entry-sub a {
+      font-style: italic;
+      text-decoration: none;
+    }
+    .en-entry-sub a:hover { text-decoration: underline; }
+    .en-pub-list {
+      margin: 2px 0 0;
+      padding-left: 15px;
+      font-size: 8.6pt;
+      line-height: 1.38;
+    }
+    .en-pub-list li { margin: 2.5px 0; }
+    .en-pub-list a {
+      text-decoration: none;
+    }
+    .en-pub-list a:hover { text-decoration: underline; }
+    .en-pub-venue { font-style: italic; font-weight: 700; }
+    .en-coauthor {
+      margin: 4px 0 0;
+      padding-top: 3px;
+      border-top: 0.6px dashed #bbbbbb;
+      font-size: 8.35pt;
+      line-height: 1.38;
+      color: #222222;
+    }
+    .en-coauthor a { color: #000000; font-weight: 700; text-decoration: none; }
+    .en-coauthor a:hover { text-decoration: underline; }
+    .en-note {
+      margin: 0.5px 0 3px;
+      font-size: 8.45pt;
+      line-height: 1.36;
+      color: #222222;
+    }
+    .en-date-range {
+      width: 114px;
+      text-align: left;
+    }
+    .en-bullets {
+      margin: 1.5px 0 4px;
+      padding-left: 16px;
+      font-size: 8.75pt;
+      line-height: 1.36;
+    }
+    .en-bullets li { margin: 1.4px 0; }
+    .en-skills {
+      margin: 2px 0 0;
+      padding-left: 15px;
+      font-size: 8.75pt;
+      line-height: 1.38;
+    }
+    .en-skills li { margin: 1.5px 0; }
+
+    /* Responsive on narrow screens */
+    @media (max-width: 850px) {
+      body { background: #ffffff; }
+      .toolbar { margin: 10px 12px; }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 18px 16px 28px;
+        box-shadow: none;
+      }
+      .zh-row, .en-entry-top, .en-entry-sub {
+        flex-wrap: wrap;
+        gap: 2px 10px;
+      }
+    }
+
+    /* Print / PDF export */
     @media print {
-      @page { size:A4; margin:0; }
-      body { background:white; }
-      .toolbar { display:none !important; }
-      .page { width:210mm; height:297mm; min-height:297mm; margin:0; padding:13mm 14mm 11mm; box-shadow:none; page-break-after:always; overflow:hidden; }
-      .page:last-of-type { page-break-after:auto; }
-      a { color:inherit; text-decoration:none; }
-      .paper-title a,.advisor-link,.contact a { color:inherit; text-decoration:none; }
+      @page { size: A4; margin: 0; }
+      html, body { background: #ffffff; }
+      .toolbar { display: none !important; }
+      .sheet {
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        margin: 0;
+        box-shadow: none;
+        overflow: hidden;
+      }
+      .zh-pub-title a, .en-contact a, .en-pub-list a, .en-entry-sub a {
+        text-decoration: none;
+      }
     }
   </style>
 </head>
 <body>
   <div class="toolbar">
-    <a href="/">← 返回个人主页</a>
-    <div class="actions"><a href="/file/CV.pdf" download="翟福祥-CV.pdf">下载 PDF</a><button onclick="window.print()">打印 / 保存为 PDF</button></div>
+    <div class="toolbar-left">
+      <a class="btn" href="/">← Home</a>
+      <div class="lang-switch" role="group" aria-label="CV Language">
+        <button class="lang-btn active" type="button" data-set-lang="zh">中文简历</button>
+        <button class="lang-btn" type="button" data-set-lang="en">English CV</button>
+      </div>
+    </div>
+    <div class="toolbar-right">
+      <a class="btn" href="/file/CV_ZH.pdf" download="Fuxiang_Zhai_CV_ZH.pdf">中文 PDF</a>
+      <a class="btn" href="/file/CV_EN.pdf" download="Fuxiang_Zhai_CV_EN.pdf">English PDF</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
   </div>
 
-  <main>
-    <section class="page">
-      <h1 class="name">翟福祥</h1>
-      <p class="contact">邮箱：<a href="mailto:18366752695@163.com">18366752695@163.com</a> ｜ Homepage：<a href="https://fuxiangzhai.github.io/">fuxiangzhai.github.io</a></p>
-      <p class="direction"><strong>研究方向：</strong>图像生成 · 统一多模态理解与生成 · 潜空间视觉推理 · Agentic Generation</p>
+  <!-- ===================================================================
+       CHINESE CV (billryan/resume style — 1-page A4)
+       =================================================================== -->
+  <main class="cv-view" data-lang="zh">
+    <article class="sheet sheet-zh">
+      <header class="zh-header">
+        <h1 class="zh-name">翟福祥</h1>
+        <p class="zh-meta">
+          <span title="电话 / 微信"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><svg class="icon-wechat" viewBox="0 0 24 24" fill="currentColor" aria-label="微信"><path d="M8.7 4C4.9 4 2 6.5 2 9.7c0 1.8 1 3.4 2.5 4.5l-.6 2.1 2.3-1.2c.8.2 1.6.3 2.5.3.3 0 .6 0 .9-.1-.2-.6-.3-1.2-.3-1.9 0-3 2.7-5.4 6.1-5.4h.5C15.3 5.7 12.3 4 8.7 4zm-2.3 4.5c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9zm4.6 0c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9zM15.4 9.5c-3 0-5.4 2-5.4 4.5s2.4 4.5 5.4 4.5c.7 0 1.4-.1 2-.3l1.8.9-.5-1.6c1.2-.8 2.1-2.1 2.1-3.5 0-2.5-2.4-4.5-5.4-4.5zm-1.8 3.1c.4 0 .7.3.7.7s-.3.7-.7.7-.7-.3-.7-.7.3-.7.7-.7zm3.6 0c.4 0 .7.3.7.7s-.3.7-.7.7-.7-.3-.7-.7.3-.7.7-.7z"/></svg>+86 18366752695</span>
+          <a href="mailto:fzhai598@connect.hkust-gz.edu.cn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>fzhai598@connect.hkust-gz.edu.cn</a>
+          <a href="https://fuxiangzhai.github.io/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>fuxiangzhai.github.io</a>
+          <a href="https://scholar.google.com/citations?user=CTzKEL0AAAAJ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Google Scholar</a>
+        </p>
+      </header>
 
-      <section class="section">
-        <h2 class="section-title">教育背景</h2>
-        <div class="entry-bar"><strong>香港科技大学（广州）｜信息枢纽 · 数据科学与分析学域｜MPhil</strong><span class="date">2025.09 - 至今</span></div>
-        <p class="subline">导师：<a class="advisor-link" href="https://sites.google.com/site/indexlzhu/home?authuser=0&pli=1" target="_blank" rel="noopener noreferrer">朱磊教授（Prof. Lei Zhu）</a> ｜ 研究方向：生成式人工智能、图像生成、统一多模态模型、视觉推理与模型后训练</p>
-        <div class="entry-bar"><strong>新疆大学｜智能科学与技术学院（未来技术学院）｜计算机科学与技术 B.Eng.</strong><span class="date">2020.09 - 2024.06</span></div>
-        <p class="subline">优秀毕业生 · 专业前 12% ｜ 自治区人民政府励志奖学金 ｜ 全国大学生数学竞赛新疆赛区两届一等奖</p>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">论文与科研成果</h2>
-        <div class="paper">
-          <p class="paper-title"><a href="https://arxiv.org/abs/2605.16961" target="_blank" rel="noopener noreferrer">Latent Action Control for Reasoning-Guided Unified Image Generation</a> <span class="paper-status">｜ 在审</span><span class="paper-status paper-first"> · 第一作者</span></p>
-          <p class="authors"><span class="me">Fuxiang Zhai</span>, Sixiang Chen, Yingjin Li, Shuaibo Li, Jianyu Lai, Tengjun Huang, Lei Zhu</p>
+      <section class="zh-sec">
+        <h2 class="zh-sec-title"><svg class="icon-edu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>教育背景</h2>
+        <div class="zh-row">
+          <div><span class="zh-row-title">香港科技大学（广州）</span> <span class="zh-row-sub">· 信息枢纽 · 数据科学与分析学域 · 研究型硕士（MPhil）</span></div>
+          <span class="zh-date zh-date-range">2025.09 – 至今</span>
         </div>
-        <div class="paper">
-          <p class="paper-title"><a href="https://arxiv.org/abs/2605.21605" target="_blank" rel="noopener noreferrer">GenEvolve: Self-Evolving Image Generation Agents via Tool-Orchestrated Visual Experience Distillation</a> <span class="paper-status">｜ NeurIPS 2026（CCF A）</span></p>
-          <p class="authors">Sixiang Chen, Zhaohu Xing, Tian Ye, Xinyu Geng, Yunlong Lin, Jianyu Lai, Xuanhua He, <span class="me">Fuxiang Zhai</span>, Jialin Gao, Lei Zhu</p>
+        <p class="zh-note">导师：<a href="https://sites.google.com/site/indexlzhu/home?authuser=0&pli=1" target="_blank" rel="noopener noreferrer">朱磊教授（Prof. Lei Zhu）</a> ｜ 研究方向：生成式多模态大模型、统一理解与生成模型、Agent</p>
+        <div class="zh-row">
+          <div><span class="zh-row-title">新疆大学</span> <span class="zh-row-sub">· 智能科学与技术学院（未来技术学院）· 计算机科学与技术（工学学士）</span></div>
+          <span class="zh-date zh-date-range">2020.09 – 2024.06</span>
         </div>
-        <div class="paper">
-          <p class="paper-title">ROAD: Rule-Grounded Context-Aware Open-World Driver Anomaly Detection <span class="paper-status">｜ NeurIPS 2026（CCF A）</span></p>
-          <p class="authors"><span class="me">Fuxiang Zhai</span> et al.</p>
+        <p class="zh-note">优秀毕业生 · 专业排名 3/25 ｜ 自治区人民政府励志奖学金 ｜ 国家级大学生创新训练计划项目负责人</p>
+      </section>
+
+      <section class="zh-sec">
+        <h2 class="zh-sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>论文成果</h2>
+        <ul class="zh-pub-list">
+          <li>
+            <span class="zh-pub-title"><a href="https://fuxiangzhai.github.io/FoLA/" target="_blank" rel="noopener noreferrer">FoLA: Latent Forethought Guides Unified Image Generation</a></span><span class="zh-tag">第一作者 · Under Review</span>
+            <span class="zh-authors"><strong>Fuxiang Zhai</strong>, Sixiang Chen, Tengjun Huang, Yingjin Li, Lei Zhu</span>
+          </li>
+          <li>
+            <span class="zh-pub-title"><a href="https://fuxiangzhai.github.io/PlayCompass/" target="_blank" rel="noopener noreferrer">PlayCompass: Recursive Self-Improvement for Game Generation with Visually Grounded Evolving Rubrics</a></span><span class="zh-tag">第一作者 · Under Review</span>
+            <span class="zh-authors"><strong>Fuxiang Zhai</strong>, Sixiang Chen, Tengjun Huang, Lei Zhu</span>
+          </li>
+          <li>
+            <span class="zh-pub-title"><a href="https://arxiv.org/abs/2605.16961" target="_blank" rel="noopener noreferrer">Latent Action Control for Reasoning-Guided Unified Image Generation</a></span><span class="zh-tag">第一作者 · Under Review</span>
+            <span class="zh-authors"><strong>Fuxiang Zhai</strong>, Sixiang Chen, Yingjin Li, Shuaibo Li, Jianyu Lai, Tengjun Huang, Lei Zhu</span>
+          </li>
+        </ul>
+        <p class="zh-coauthor">
+          <strong>合作论文：</strong><a href="https://arxiv.org/abs/2605.21605" target="_blank" rel="noopener noreferrer">GenEvolve</a>（生成 Agent）、<a href="https://openreview.net/forum?id=Exduq6yTyI" target="_blank" rel="noopener noreferrer">ROAD</a>（驾驶异常检测）<strong>[NeurIPS 2026]</strong>；<a href="https://alexlai2860.github.io/PosterReward/" target="_blank" rel="noopener noreferrer">PosterReward</a>（海报奖励模型）<strong>[CVPR 2026]</strong>
+        </p>
+      </section>
+
+      <section class="zh-sec">
+        <h2 class="zh-sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>核心科研经历</h2>
+
+        <div class="zh-row">
+          <div><span class="zh-row-title">FoLA：潜空间前瞻引导的统一图像生成</span> <span class="zh-row-sub">· 第一作者 · 开源模型与 FoLA-14K 数据集</span></div>
+          <span class="zh-date">2026</span>
         </div>
-        <div class="paper">
-          <p class="paper-title"><a href="https://alexlai2860.github.io/PosterReward/" target="_blank" rel="noopener noreferrer">PosterReward: Unlocking Accurate Evaluation for High-Quality Graphic Design Generation</a> <span class="paper-status">｜ CVPR 2026（CCF A）</span></p>
-          <p class="authors">Jianyu Lai*, Sixiang Chen*, Jialin Gao*, Hengyu Shi, Zhongying Liu, <span class="me">Fuxiang Zhai</span>, Junfeng Luo, Xiaoming Wei, Lujia Wang, Lei Zhu</p>
+        <ul class="zh-bullets">
+          <li><strong>问题与思路：</strong>现有推理增强的统一图像生成模型需在推理期显式解码长链 CoT 文本或中间草图，延迟高且易损失细粒度控制；提出将 prompt 拆解的核验清单（checklist）蒸馏为紧凑潜空间前瞻引导。</li>
+          <li><strong>方法与训练：</strong>基于 <strong>BAGEL-7B-MoT</strong> 设计轻量 latent policy，推理时仅依据 prompt 一次性写入潜变量实现<strong>单次前向生成</strong>；采用 <strong>SFT + On-Policy Self-Distillation</strong> 两阶段训练，并构建开源数据集 FoLA-14K。</li>
+          <li><strong>实验结果：</strong>同等评测协议下全面超越基线：GenEval 达 <strong>86.36</strong>（+8.96 vs BAGEL）、DPG-Bench 达 <strong>88.05</strong>（超越闭源 GPT Image 2 的 85.98 与 Nano Banana 2 的 86.90）、GenEval 2 达 <strong>31.21</strong>（+9.14）、T2I-CompBench++ 达 <strong>55.04</strong>（+4.02）。</li>
+        </ul>
+
+        <div class="zh-row">
+          <div><span class="zh-row-title">PlayCompass：基于视觉演化准则的递归式游戏生成智能体</span> <span class="zh-row-sub">· 第一作者 · 多模态 Agent</span></div>
+          <span class="zh-date">2026</span>
         </div>
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">科研经历</h2>
-        <div class="entry-bar"><strong>香港科技大学（广州）｜生成式人工智能 / 图像生成研究</strong><span class="date">2025.09 - 至今</span></div>
-        <h3 class="project-title">Latent Action Control（LAC）｜统一图像生成模型中的潜空间推理与控制 ｜ 第一作者 · 在审</h3>
-        <ul class="detail">
-          <li><strong>背景与目标：</strong>统一多模态模型能够在共享 backbone 中编码“理解”和“生成”，但模型理解到的对象关系、属性绑定和知识线索并不会自动转化为生成控制。目标是将内部推理直接表示为可被生成器消费的连续潜动作。</li>
-          <li><strong>核心方法：</strong>基于 BAGEL-7B-MoT 构建 role-structured latent trajectory，将一次生成拆解为 planning → internal visual drafting → diagnosis → refinement，并将潜动作注入 flow-based generation 的 hidden stream，不输出显式 CoT 文本或中间图像。</li>
-          <li><strong>监督与后训练：</strong>通过 prior-guided variational latent action alignment，利用 rendered semantic priors、draft image features 与 halting signals 对潜动作进行对齐；进一步采用 Latent-Flow GRPO，以终局视觉反馈联合优化 latent-to-image rollout。</li>
-          <li><strong>实验结果：</strong>在 GenEval、WISE、T2I-CompBench 上取得稳定提升，尤其在 spatial relation、attribute binding 与 world-knowledge-sensitive prompts 上增益明显；消融与 latent intervention 验证潜动作被生成器实际利用。</li>
+        <ul class="zh-bullets">
+          <li><strong>框架设计：</strong>面向 Godot 游戏开发提出递归自进化框架，将固定核心准则（anchor rubric）与视觉驱动的演化准则（evolving rubric）结合，解决长周期自主开发中的目标漂移与视觉缺陷问题。</li>
+          <li><strong>闭环机制：</strong>多 Agent 串联全流程——在 bubblewrap 沙盒中回放操作并截帧检查 → 基于视觉证据生成并校验改进项、结合主题库排序 → 执行代码修订、验证准入并自动录制演示视频供下轮迭代。</li>
+          <li><strong>评测与效率：</strong>在 GameCraft-Bench 55 个主任务上总分达 <strong>66.6</strong>（较 Native 基线 <strong>+14.0</strong>，美术表现 68.1/+17.3、核心玩法 81.2/+11.7、内容深度 59.8/+12.1），较 Fixed-Verify 提升 +5.4 的同时 token 消耗与耗时均降低 <strong>32%</strong>。</li>
         </ul>
 
-        <h3 class="project-title">GenEvolve｜Self-Evolving Image Generation Agent ｜ 共同作者 · NeurIPS 2026（CCF A）</h3>
-        <ul class="detail">
-          <li><strong>项目目标：</strong>面向开放式复杂图像生成任务，研究可调用外部工具、参考图与生成技能的自进化 Agent，使系统能从多条生成轨迹中学习结构化“视觉经验”。</li>
-          <li><strong>技术框架：</strong>将生成建模为 tool-orchestrated trajectory，执行 evidence gathering → reference selection → generation skill invocation → prompt-reference program；通过 best-vs-worst trajectory 对比抽取 Visual Experience，并以 teacher-student 方式进行 token-level experience distillation。</li>
-          <li><strong>参与内容：</strong>参与联合研究与实验评测，围绕 agentic image generation、生成轨迹组织、工具调用与 benchmark 分析开展工作。</li>
-        </ul>
-
-        <h3 class="project-title">PosterReward｜面向高质量平面设计生成的 Reward Model 与 Benchmark ｜ CVPR 2026（CCF A）</h3>
-        <ul class="detail">
-          <li><strong>背景与目标：</strong>通用 reward model 更偏全局美学，难以准确判断海报中的 typography、layout 与文字正确性。项目构建 70K poster preference 数据，并提出面向海报评测的专用 reward model。</li>
-          <li><strong>我的工作：</strong>参与 PosterReward 相关实验与评测支持，围绕生成结果质量对比、Reward Model 评测与 benchmark 分析开展工作。</li>
-          <li><strong>项目产出：</strong>论文构建海报偏好数据并提出专用 PosterReward，同时提供 PosterRewardBench 与 PosterBench，用于评估海报质量判断与生成能力。</li>
-        </ul>
-
-        <h3 class="project-title">ROAD｜Rule-Grounded Context-Aware Open-World Driver Anomaly Detection ｜ 共同作者 · NeurIPS 2026（CCF A）</h3>
-        <ul class="detail">
-          <li><strong>研究问题：</strong>面向真实驾驶场景中的开放世界异常检测，围绕 rule-grounded 与 context-aware 建模开展研究。</li>
-          <li><strong>参与内容：</strong>作为共同作者参与项目研究与实验工作。</li>
-        </ul>
-      </section>
-      <div class="footer">Fuxiang Zhai ｜ Updated Oct. 2026 ｜ Page 1 / 2</div>
-    </section>
-
-    <section class="page">
-      <section class="section" style="margin-top:0">
-        <h2 class="section-title">代表项目</h2>
-        <div class="entry-bar"><strong>半监督医学影像分类｜Estrous Cycle 4-Class Classification</strong><span class="date">本科科研项目</span></div>
-        <h3 class="project-title">Domain Adaptation + Confident Learning 的四分类显微图像识别</h3>
-        <ul class="detail">
-          <li><strong>任务与数据：</strong>针对 Proestrus / Estrus / Metestrus / Diestrus 四分类阴道细胞学图像，构建 1,236 张有标签 + 1,419 张无标签私有数据集的半监督训练流程。</li>
-          <li><strong>技术方案：</strong>采用 G + F1/F2 双分类器的 MCD-style domain adaptation；联合 source CE、classifier discrepancy、entropy 与 target confident CE；每 20 epochs 使用 cleanlab 进行高置信伪标签筛选与标签噪声清理。</li>
-          <li><strong>训练与评测：</strong>使用 VGG16 / ResNet50 特征提取器，统计 OA、Macro-Precision / Recall / F1 与各类别 precision，并进行多次运行稳定性评估。</li>
-          <li><strong>结果：</strong>私有数据集最佳 OA 约 88.4%；完成数据预处理、标签构建、训练/消融、指标统计与可复现实验管理。</li>
-        </ul>
-
-        <div class="entry-bar"><strong>国家级大学生创新训练计划｜小程序开发</strong><span class="date">项目负责人</span></div>
-        <h3 class="project-title">小程序开发项目｜国家级大创</h3>
-        <ul class="detail">
-          <li><strong>项目职责：</strong>担任国家级大学生创新训练计划项目负责人，负责项目整体规划、团队分工、阶段进度推进与汇报，并参与小程序从需求梳理到功能落地的完整开发过程。</li>
-          <li><strong>开发实践：</strong>围绕小程序核心功能开展页面与交互设计、功能模块实现、联调测试与迭代优化；根据测试反馈持续完善功能逻辑、数据交互和使用体验。</li>
-          <li><strong>项目管理：</strong>组织团队完成版本测试、项目文档与成果展示材料整理，推进方案设计、开发实现和阶段性总结，积累了产品需求理解、工程实现与团队协作经验。</li>
-        </ul>
-
-        <div class="entry-bar"><strong>Embodied Visual Data Augmentation｜连续帧一致性图像编辑</strong><span class="date">HKUST(GZ)</span></div>
-        <h3 class="project-title">面向机器人操作序列的 Frame-Consistent Image Editing</h3>
-        <ul class="detail">
-          <li><strong>任务：</strong>对毛巾操作连续帧进行颜色、光照、背景与纹理外观增强，同时严格保持动作顺序、几何结构、折叠关系、标签/文字条等任务语义不变。</li>
-          <li><strong>技术探索：</strong>系统比较 Qwen-Image-Edit、Flux.1-Kontext-dev、OmniGen2、SD + ControlNet/LoRA 等编辑方案；结合 fixed seed、Img2Img 与批处理策略提升跨帧一致性，并开发 1×4 / 2×2 拼图和批处理脚本用于快速质量检查。</li>
+        <div class="zh-row">
+          <div><span class="zh-row-title">Latent Action Control (LAC)：面向推理引导统一图像生成的潜动作控制</span> <span class="zh-row-sub">· 第一作者 · arXiv:2605.16961</span></div>
+          <span class="zh-date">2026</span>
+        </div>
+        <ul class="zh-bullets">
+          <li><strong>方法与后训练：</strong>在 BAGEL-7B-MoT 共享主干内构建分角色连续潜动作轨迹（planning → drafting → diagnosis → refinement），直接注入 flow 生成器 hidden stream；结合先验引导变分对齐与 <strong>Latent-Flow GRPO</strong> 联合优化终局视觉反馈。</li>
+          <li><strong>实验验证：</strong>在 GenEval、WISE 与 T2I-CompBench++ 上取得稳定增益，显著提升空间关系、属性绑定与世界知识遵循能力，并通过 latent intervention 消融实验证实潜动作被生成器主动消费。</li>
         </ul>
       </section>
 
-      <section class="section">
-        <h2 class="section-title">荣誉奖项</h2>
-        <ul class="detail">
-          <li><strong>Kaggle Bronze Medal：</strong>RSNA 2024 Lumbar Spine Degenerative Classification，Top 6%。</li>
-          <li><strong>学科竞赛：</strong>全国大学生数学竞赛第 14、15 届新疆赛区一等奖；“华教杯”全国总决赛三等奖。</li>
-          <li><strong>奖学金与校级荣誉：</strong>自治区人民政府励志奖学金；新疆大学优秀毕业生、优秀学生团干部、优秀志愿者。</li>
+      <section class="zh-sec">
+        <h2 class="zh-sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>专业技能</h2>
+        <ul class="zh-kv">
+          <li><strong>编程与框架：</strong>Python、PyTorch、Transformers、Diffusers、vLLM</li>
+          <li><strong>模型与算法：</strong>统一多模态模型、图像生成与编辑、SFT/GRPO/OPD/OPSD 后训练、Reward Model、多模态 Agent</li>
+          <li><strong>系统与集群：</strong>Linux、Slurm、CUDA、多卡分布式训练与并行推理、自动化评测管线与沙盒环境（Godot / bubblewrap）</li>
         </ul>
       </section>
 
-      <section class="section">
-        <h2 class="section-title">技术栈与研究工具</h2>
-        <ul class="detail">
-          <li><strong>编程 / 深度学习：</strong>Python、PyTorch、Transformers、Diffusers、OpenCV、NumPy、MATLAB；熟悉 VLM / T2I / Reward Model 的训练、推理与评测。</li>
-          <li><strong>生成与大模型：</strong>BAGEL-7B-MoT、Qwen 系列、Flux、SD3.5 / SDXL、ComfyUI；vLLM 推理服务、LoRA / ControlNet、GRPO 类后训练与生成 benchmark。</li>
-          <li><strong>系统 / 工程：</strong>Linux、Slurm、CUDA、Git、LaTeX；A800-80GB 多 GPU 集群，熟悉显存优化、并行推理、批量实验与结果管理。</li>
+      <section class="zh-sec">
+        <h2 class="zh-sec-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>荣誉奖项</h2>
+        <ul class="zh-kv">
+          <li><strong>Kaggle Bronze Medal</strong>（RSNA 2024 Lumbar Spine Degenerative Classification，Top 6%）</li>
+          <li><strong>学科竞赛：</strong>第 14、15 届全国大学生数学竞赛新疆赛区一等奖；“华教杯”全国总决赛三等奖</li>
+          <li><strong>奖学金与荣誉：</strong>自治区人民政府励志奖学金；新疆大学优秀毕业生、优秀学生团干部、优秀志愿者</li>
         </ul>
       </section>
-
-      <section class="section">
-        <h2 class="section-title">其他经历</h2>
-        <ul class="detail">
-          <li><strong>学术与组织：</strong>2021 中国数学会年会受邀参会；曾任学生会办公室负责人、班级团支部宣传委员，并长期参与在线教学志愿服务。</li>
-        </ul>
-      </section>
-      <div class="footer">Fuxiang Zhai ｜ Updated Oct. 2026 ｜ Page 2 / 2</div>
-    </section>
+    </article>
   </main>
+
+  <!-- ===================================================================
+       ENGLISH CV (Jake's Resume style — 1-page A4 classic LaTeX serif)
+       =================================================================== -->
+  <main class="cv-view" data-lang="en">
+    <article class="sheet sheet-en">
+      <header class="en-header">
+        <h1 class="en-name">Fuxiang Zhai</h1>
+        <p class="en-contact">
+          <span>Tel: +86 18366752695</span>
+          <span class="en-sep">|</span>
+          <a href="mailto:fzhai598@connect.hkust-gz.edu.cn">fzhai598@connect.hkust-gz.edu.cn</a>
+          <span class="en-sep">|</span>
+          <a href="https://fuxiangzhai.github.io/" target="_blank" rel="noopener noreferrer">fuxiangzhai.github.io</a>
+          <span class="en-sep">|</span>
+          <a href="https://scholar.google.com/citations?user=CTzKEL0AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        </p>
+      </header>
+
+      <section class="en-sec">
+        <h2 class="en-sec-title">Education</h2>
+        <div class="en-entry-top">
+          <strong>The Hong Kong University of Science and Technology (Guangzhou)</strong>
+          <span class="en-date-range">Sep. 2025 – Present</span>
+        </div>
+        <div class="en-entry-sub">
+          <span>MPhil in Data Science and Analytics, Information Hub · Advisor: <a href="https://sites.google.com/site/indexlzhu/home?authuser=0&pli=1" target="_blank" rel="noopener noreferrer">Prof. Lei Zhu</a></span>
+          <span>Guangzhou, China</span>
+        </div>
+        <p class="en-note">Research Interests: Generative Multimodal Models, Unified Understanding &amp; Generation Models, Agents</p>
+
+        <div class="en-entry-top">
+          <strong>Xinjiang University</strong>
+          <span class="en-date-range">Sep. 2020 – Jun. 2024</span>
+        </div>
+        <div class="en-entry-sub">
+          <span>B.Eng. in Computer Science and Technology, School of Intelligence Science and Technology</span>
+          <span>Urumqi, China</span>
+        </div>
+        <p class="en-note">Excellent Graduate · Rank 3/25 · National Innovation Training Program Leader</p>
+      </section>
+
+      <section class="en-sec">
+        <h2 class="en-sec-title">Publications &amp; Preprints</h2>
+        <ul class="en-pub-list">
+          <li>
+            <strong><a href="https://fuxiangzhai.github.io/FoLA/" target="_blank" rel="noopener noreferrer">FoLA: Latent Forethought Guides Unified Image Generation</a></strong>
+            <span> (First Author · Under Review)</span><br />
+            <strong>Fuxiang Zhai</strong>, Sixiang Chen, Tengjun Huang, Yingjin Li, Lei Zhu
+          </li>
+          <li>
+            <strong><a href="https://fuxiangzhai.github.io/PlayCompass/" target="_blank" rel="noopener noreferrer">PlayCompass: Recursive Self-Improvement for Game Generation with Visually Grounded Evolving Rubrics</a></strong>
+            <span> (First Author · Under Review).</span>
+            <strong>Fuxiang Zhai</strong>, Sixiang Chen, Tengjun Huang, Lei Zhu
+          </li>
+          <li>
+            <strong><a href="https://arxiv.org/abs/2605.16961" target="_blank" rel="noopener noreferrer">Latent Action Control for Reasoning-Guided Unified Image Generation</a></strong>
+            <span> (First Author · Under Review)</span><br />
+            <strong>Fuxiang Zhai</strong>, Sixiang Chen, Yingjin Li, Shuaibo Li, Jianyu Lai, Tengjun Huang, Lei Zhu
+          </li>
+        </ul>
+        <p class="en-coauthor">
+          <strong>Co-authored:</strong> <a href="https://arxiv.org/abs/2605.21605" target="_blank" rel="noopener noreferrer">GenEvolve</a> (Generation Agent), <a href="https://openreview.net/forum?id=Exduq6yTyI" target="_blank" rel="noopener noreferrer">ROAD</a> (Anomaly Detection) <strong>[NeurIPS 2026]</strong>; <a href="https://alexlai2860.github.io/PosterReward/" target="_blank" rel="noopener noreferrer">PosterReward</a> (Poster Reward) <strong>[CVPR 2026]</strong>
+        </p>
+      </section>
+
+      <section class="en-sec">
+        <h2 class="en-sec-title">Research Experience</h2>
+
+        <div class="en-entry-top">
+          <strong>FoLA: Latent Forethought Guides Unified Image Generation</strong>
+          <span>2026</span>
+        </div>
+        <div class="en-entry-sub">
+          <span>First Author · Open-Source Model &amp; FoLA-14K Dataset</span>
+          <span>github.com/fuxiangzhai/FoLA</span>
+        </div>
+        <ul class="en-bullets">
+          <li><strong>Motivation:</strong> Existing reasoning-enhanced unified image generators decode explicit CoT text or intermediate drafts at inference, incurring high latency and losing fine-grained visual control; proposed distilling prompt-derived verification checklists into compact latent forethought guidance.</li>
+          <li><strong>Method &amp; Training:</strong> Built a lightweight latent policy on <strong>BAGEL-7B-MoT</strong> that writes latent tokens once from the prompt for <strong>single-pass generation</strong>; trained via two-stage <strong>SFT + On-Policy Self-Distillation</strong> and released the FoLA-14K dataset.</li>
+          <li><strong>Results:</strong> Outperformed baselines under matched evaluation: <strong>86.36</strong> on GenEval (+8.96 vs. BAGEL), <strong>88.05</strong> on DPG-Bench (surpassing GPT Image 2 at 85.98 and Nano Banana 2 at 86.90), <strong>31.21</strong> on GenEval 2 (+9.14), and <strong>55.04</strong> on T2I-CompBench++ (+4.02).</li>
+        </ul>
+
+        <div class="en-entry-top">
+          <strong>PlayCompass: Recursive Self-Improvement for Game Generation</strong>
+          <span>2026</span>
+        </div>
+        <div class="en-entry-sub">
+          <span>First Author · Multimodal Agent</span>
+          <span>github.com/fuxiangzhai/PlayCompass</span>
+        </div>
+        <ul class="en-bullets">
+          <li><strong>Framework:</strong> Proposed a recursive self-improving framework for Godot game development that pairs a fixed anchor rubric with visually grounded evolving rubrics to mitigate goal drift and visual defects across long-horizon iterations.</li>
+          <li><strong>Closed Loop:</strong> Orchestrated a multi-agent workflow: replay controls and capture gameplay frames in a bubblewrap sandbox → propose, verify, and theme-rank improvement targets from visual evidence → revise code, gate acceptance, and record showcase demos for the next round.</li>
+          <li><strong>Evaluation &amp; Efficiency:</strong> Achieved <strong>66.6</strong> overall on 55 GameCraft-Bench tasks (<strong>+14.0</strong> over Native; Art 68.1/+17.3, Mechanics 81.2/+11.7, Content 59.8/+12.1), outperforming Fixed-Verify by +5.4 while reducing token usage and runtime by <strong>32%</strong>.</li>
+        </ul>
+
+        <div class="en-entry-top">
+          <strong>Latent Action Control (LAC) for Reasoning-Guided Unified Image Generation</strong>
+          <span>2026</span>
+        </div>
+        <div class="en-entry-sub">
+          <span>First Author · Unified Image Generation</span>
+          <span>arxiv.org/abs/2605.16961</span>
+        </div>
+        <ul class="en-bullets">
+          <li><strong>Method &amp; Post-Training:</strong> Constructed role-structured continuous latent trajectories (planning → drafting → diagnosis → refinement) inside BAGEL-7B-MoT injected directly into the flow generator's hidden stream, jointly optimized with prior-guided variational alignment and <strong>Latent-Flow GRPO</strong>.</li>
+          <li><strong>Validation:</strong> Delivered consistent gains on GenEval, WISE, and T2I-CompBench++ in spatial relations, attribute binding, and world-knowledge faithfulness, with latent intervention ablations confirming active generator utilization.</li>
+        </ul>
+      </section>
+
+      <section class="en-sec">
+        <h2 class="en-sec-title">Technical Skills</h2>
+        <ul class="en-skills">
+          <li><strong>Languages &amp; Frameworks:</strong> Python, PyTorch, Transformers, Diffusers, vLLM</li>
+          <li><strong>Models &amp; Algorithms:</strong> Unified Multimodal Models, Image Generation &amp; Editing, SFT/GRPO/OPD/OPSD Post-Training, Reward Modeling, Multimodal Agents</li>
+          <li><strong>Systems &amp; Infrastructure:</strong> Linux, Slurm, CUDA, Multi-GPU Distributed Training &amp; Parallel Inference, Automated Evaluation Pipelines &amp; Sandboxes (Godot / bubblewrap)</li>
+        </ul>
+      </section>
+
+      <section class="en-sec">
+        <h2 class="en-sec-title">Selected Honors &amp; Awards</h2>
+        <ul class="en-skills">
+          <li><strong>Kaggle Bronze Medal</strong> (RSNA 2024 Lumbar Spine Degenerative Classification, Top 6%)</li>
+          <li><strong>Academic Competitions:</strong> First Prize, 14th &amp; 15th National University Students Mathematics Competition (Xinjiang); Third Prize, "Huajiao Cup" National Finals</li>
+          <li><strong>Scholarships &amp; Honors:</strong> Autonomous Regional People's Government Encouragement Scholarship; Outstanding Graduate, Outstanding Student League Cadre, and Outstanding Volunteer, Xinjiang University</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var buttons = document.querySelectorAll("[data-set-lang]");
+      function setLang(lang) {
+        var next = lang === "en" ? "en" : "zh";
+        root.setAttribute("data-cv-lang", next);
+        root.setAttribute("lang", next === "en" ? "en" : "zh-CN");
+        document.title = next === "en" ? "Fuxiang Zhai | CV" : "翟福祥 | 中文简历";
+        buttons.forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-set-lang") === next);
+        });
+      }
+      var params = new URLSearchParams(window.location.search);
+      setLang(params.get("lang") || "zh");
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var lang = btn.getAttribute("data-set-lang");
+          setLang(lang);
+          try {
+            var url = new URL(window.location.href);
+            url.searchParams.set("lang", lang);
+            window.history.replaceState({}, "", url);
+          } catch (e) {}
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

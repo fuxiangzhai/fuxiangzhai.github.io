@@ -127,6 +127,100 @@
     });
   }
 
+  function setupNewsToggle() {
+    var list = document.querySelector("[data-news-list]");
+    var toggle = document.querySelector("[data-news-toggle]");
+    if (!list || !toggle) return;
+
+    var limit = parseInt(list.getAttribute("data-visible"), 10) || 3;
+    var items = Array.prototype.slice.call(list.querySelectorAll(".timeline-item"));
+    if (items.length <= limit) return;
+
+    var expanded = true;
+    function sync() {
+      items.forEach(function (item, index) {
+        item.classList.toggle("is-collapsed", !expanded && index >= limit);
+      });
+      toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+      toggle.textContent = expanded ? "Show less" : "Show all (" + items.length + ")";
+    }
+
+    toggle.hidden = false;
+    sync();
+    toggle.addEventListener("click", function () {
+      expanded = !expanded;
+      sync();
+    });
+  }
+
+  function setupGitHubStars() {
+    var links = document.querySelectorAll("a[data-gh-repo]");
+    if (!links.length || typeof fetch !== "function") return;
+
+    var TTL = 30 * 60 * 1000;
+    function appendBadge(link, value) {
+      if (!value || link.querySelector(".gh-stars")) return;
+      var badge = document.createElement("span");
+      badge.className = "gh-stars";
+      badge.setAttribute("aria-label", value + " GitHub stars");
+      badge.textContent = "★ " + value;
+      link.appendChild(badge);
+    }
+
+    function readCache(repo) {
+      try {
+        var raw = sessionStorage.getItem("gh-stars:" + repo);
+        if (!raw) return null;
+        var parsed = JSON.parse(raw);
+        if (Date.now() - parsed.ts < TTL) return parsed.value;
+      } catch (error) {
+        // Ignore storage errors.
+      }
+      return null;
+    }
+
+    function writeCache(repo, value) {
+      try {
+        sessionStorage.setItem("gh-stars:" + repo, JSON.stringify({ value: value, ts: Date.now() }));
+      } catch (error) {
+        // Ignore storage errors.
+      }
+    }
+
+    function fetchStars(repo) {
+      return fetch("https://img.shields.io/github/stars/" + repo + ".json")
+        .then(function (res) { return res.ok ? res.json() : Promise.reject(); })
+        .then(function (data) {
+          if (data && data.value && !/not found|invalid|error/i.test(data.value)) return String(data.value);
+          return Promise.reject();
+        })
+        .catch(function () {
+          return fetch("https://api.github.com/repos/" + repo)
+            .then(function (res) { return res.ok ? res.json() : Promise.reject(); })
+            .then(function (data) {
+              if (data && typeof data.stargazers_count === "number") return data.stargazers_count.toLocaleString("en");
+              return null;
+            })
+            .catch(function () { return null; });
+        });
+    }
+
+    links.forEach(function (link) {
+      var repo = link.getAttribute("data-gh-repo");
+      if (!repo) return;
+      var cached = readCache(repo);
+      if (cached) {
+        appendBadge(link, cached);
+        return;
+      }
+      fetchStars(repo).then(function (value) {
+        if (!value) return;
+        writeCache(repo, value);
+        appendBadge(link, value);
+      });
+    });
+  }
+
   // Apply the theme immediately (this script loads in <head>) to avoid a light flash in dark mode.
   root.setAttribute("data-theme", getPreferredTheme());
   if ("IntersectionObserver" in window) root.classList.add("js");
@@ -137,6 +231,8 @@
     setupReveal();
     setupSpotlight();
     setupLightbox();
+    setupNewsToggle();
+    setupGitHubStars();
 
     document.addEventListener("click", function (event) {
       var trigger = event.target.closest("[data-theme-toggle]");
