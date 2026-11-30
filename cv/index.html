@@ -426,15 +426,17 @@
     /* Print / PDF export */
     @media print {
       @page { size: A4; margin: 0; }
-      html, body { background: #ffffff; }
+      html, body { background: #ffffff; height: auto; }
       .toolbar { display: none !important; }
       .sheet {
         width: 210mm;
-        height: 297mm;
-        min-height: 297mm;
+        height: auto;
+        min-height: 0;
+        max-height: 296mm;
         margin: 0;
         box-shadow: none;
         overflow: hidden;
+        break-after: avoid;
       }
       .zh-pub-title a, .en-contact a, .en-pub-list a, .en-entry-sub a {
         text-decoration: none;
@@ -452,9 +454,8 @@
       </div>
     </div>
     <div class="toolbar-right">
-      <a class="btn" href="/file/CV_ZH.pdf" download="Fuxiang_Zhai_CV_ZH.pdf">中文 PDF</a>
-      <a class="btn" href="/file/CV_EN.pdf" download="Fuxiang_Zhai_CV_EN.pdf">English PDF</a>
-      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+      <a class="btn" href="/file/CV_ZH.pdf" download="Fuxiang_Zhai_CV_ZH.pdf">下载中文 PDF</a>
+      <a class="btn" href="/file/CV_EN.pdf" download="Fuxiang_Zhai_CV_EN.pdf">Download English PDF</a>
     </div>
   </div>
 
