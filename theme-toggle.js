@@ -111,12 +111,13 @@
     triggers.forEach(function (trigger) {
       trigger.addEventListener("click", function () {
         var source = trigger.querySelector("img");
+        var src = trigger.dataset.lightbox || source.currentSrc || source.src;
         if (typeof dialog.showModal !== "function") {
-          window.open(source.currentSrc || source.src, "_blank", "noopener");
+          window.open(src, "_blank", "noopener");
           return;
         }
-        image.src = source.currentSrc || source.src;
-        image.alt = source.alt;
+        image.src = src;
+        image.alt = trigger.dataset.lightboxAlt || source.alt;
         dialog.showModal();
       });
     });
@@ -136,7 +137,7 @@
     var items = Array.prototype.slice.call(list.querySelectorAll(".timeline-item"));
     if (items.length <= limit) return;
 
-    var expanded = true;
+    var expanded = false;
     function sync() {
       items.forEach(function (item, index) {
         item.classList.toggle("is-collapsed", !expanded && index >= limit);
